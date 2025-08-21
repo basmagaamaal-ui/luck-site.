@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>رسالة حظك الخاصة</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #4a2c2a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 0.3em;
+      letter-spacing: 3px;
+      font-weight: 700;
+      color: #5d4037;
+      text-shadow: 1px 1px 2px #fff3e0;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      margin-bottom: 2em;
+      color: #8d6e63;
+    }
+
+    button {
+      background-color: #6d4c41;
+      border: none;
+      color: #fff3e0;
+      padding: 15px 40px;
+      font-size: 1.25rem;
+      font-weight: 600;
+      border-radius: 40px;
+      box-shadow: 0 4px 15px rgba(109, 76, 65, 0.5);
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      user-select: none;
+    }
+
+    button:hover {
+      background-color: #5d4037;
+      transform: scale(1.05);
+    }
+
+    #message {
+      margin-top: 3em;
+      font-size: 1.75rem;
+      min-height: 60px;
+      font-weight: 600;
+      color: #bf360c;
+      min-width: 280px;
+      line-height: 1.4;
+      letter-spacing: 1px;
+      padding: 0 10px;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 10px;
+      font-size: 0.85rem;
+      color: #a1887f;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌟 رسالة حظك الخاصة 🌟</h1>
+  <div class="subtitle">اضغط الزر واكتشف ماذا يخفي لك اليوم</div>
+
+  <button id="luckBtn">أريد معرفة حظي</button>
+
+  <div id="message"></div>
+
+  <footer>
+    صنع بحب من قبل <strong>بسمه</strong> &copy; 2025
+  </footer>
+
+  <script>
+    (() => {
+      const btn = document.getElementById('luckBtn');
+      const messageDiv = document.getElementById('message');
+
+      // رسالتك اليوم
+      const luckMessages = [
+        "اليوم هو بداية جديدة لفرص مذهلة في انتظارك!",
+        "ثقي باحساسك، فهو دليل نجاحك اليوم.",
+        "ابتسم دائما",
+        "الهدوء الداخلي هو سر اجتياز كل تحديات اليوم.",
+        "يوم مثالي للقاء أصدقاء.",
+        "مشوار الألف ميل يبدأ بخطوة، خذي أول خطوة الآن!",
+        "وابدأ في تحقيق أحلامك اليوم",
+        "قد يتغير كل شيء في لحظة.",
+        "النجاح لا يأتي من الفراغ"
+      ];
+
+      function typeMessage(text, callback) {
+        messageDiv.textContent = "";
+        let i = 0;
+        const speed = 60; //    
+
+        function type() {
+          if (i < text.length) {
+            messageDiv.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+          } else if (callback) {
+            callback();
+          }
+        }
+
+        type();
+      }
+
+      btn.addEventListener('click', () => {
+        const randomIndex = Math.floor(Math.random() * luckMessages.length);
+        const message = luckMessages[randomIndex];
+        typeMessage(message);
+      });
+    })();
+  </script>
+
+</body>
+</html>
